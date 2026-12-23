@@ -316,7 +316,9 @@ def write_station_files(payload: dict[str, Timetable], output_dir: Path) -> None
 
     date_index: list[dict[str, str]] = []
     for date in sorted(station_payloads):
-        date_dir = output_dir / date
+        date_parts = date.split("-")
+        date_path = Path(*date_parts)
+        date_dir = output_dir / date_path
         date_dir.mkdir(parents=True, exist_ok=True)
 
         stations = station_payloads[date]
@@ -346,7 +348,7 @@ def write_station_files(payload: dict[str, Timetable], output_dir: Path) -> None
         date_index.append(
             {
                 "date": date,
-                "file": f"{date}/index.json",
+                "file": f"{date_path}/index.json",
             }
         )
 
