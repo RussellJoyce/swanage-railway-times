@@ -163,6 +163,11 @@ class StationPayload(BaseModel):
     trainServices: list[TrainService] = []
 
 
+class Station(BaseModel):
+    stationID: str
+    stationName: str
+
+
 def clean_text(text: str) -> str:
     return " ".join(text.split())
 
@@ -352,11 +357,14 @@ def write_station_files(payload: dict[str, Timetable], output_dir: Path) -> None
             "dates": date_index,
         },
     )
+
     write_json(
         output_dir / "stations.json",
         {
             "generatedAt": generated_at,
-            "stations": dict(sorted(all_stations.items())),
+            "stations": [
+                Station(stationID=k, stationName=v) for k, v in all_stations.items()
+            ],
         },
     )
 
