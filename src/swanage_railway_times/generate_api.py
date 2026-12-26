@@ -142,7 +142,6 @@ class CallingPoint(BaseModel):
 
 
 class TrainService(BaseModel):
-    serviceID: str
     std: str
     serviceType: str
     specialService: bool
@@ -151,6 +150,7 @@ class TrainService(BaseModel):
     origin: str
     destination: str
     subsequentCallingPoints: list[CallingPoint] = []
+    serviceID: str
 
 
 class StationPayload(BaseModel):
