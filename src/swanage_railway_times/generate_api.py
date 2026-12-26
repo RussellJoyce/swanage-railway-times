@@ -273,19 +273,21 @@ def build_station_payloads(
                     ]
                     service_id = f"{date}-{station_id}-{stop.time.replace(':', '')}-{route_index}-{train_index}"
 
-                    date_stations[station_id].trainServices.append(
-                        TrainService(
-                            serviceID=service_id,
-                            std=stop.time,
-                            serviceType=train.service or "Train",
-                            specialService=special_service,
-                            operator="Swanage Railway",
-                            direction=route.direction,
-                            origin=origin,
-                            destination=destination,
-                            subsequentCallingPoints=calling_points,
+                    # Only include departures, not final arrival station of standard services
+                    if len(calling_points) > 0 or special_service:
+                        date_stations[station_id].trainServices.append(
+                            TrainService(
+                                serviceID=service_id,
+                                std=stop.time,
+                                serviceType=train.service or "Train",
+                                specialService=special_service,
+                                operator="Swanage Railway",
+                                direction=route.direction,
+                                origin=origin,
+                                destination=destination,
+                                subsequentCallingPoints=calling_points,
+                            )
                         )
-                    )
 
         for station in date_stations.values():
             station.trainServices.sort(
